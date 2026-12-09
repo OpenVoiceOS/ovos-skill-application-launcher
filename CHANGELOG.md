@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.14.0a2](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.14.0a2) (2026-12-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.14.0a1...0.14.0a2)
+
+**Merged pull requests:**
+
+- test: use a real Chinese member in the macrolanguage boundary test [\#179](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/pull/179) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.14.0a1](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.14.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.13.6a2...0.14.0a1)
@@ -333,7 +341,6 @@
 
 - fix: rename bare lang code locale directories [\#81](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/pull/81) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
 - Add fr-fr locale [\#79](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/pull/79) ([goldyfruit](https://github.com/goldyfruit))
-- Update actions/setup-python action to v6 [\#73](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/pull/73) ([renovate[bot]](https://github.com/apps/renovate))
 
 ## [0.5.15a5](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.5.15a5) (2026-01-19)
 
@@ -347,10 +354,6 @@
 ## [0.5.15a4](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.5.15a4) (2025-12-20)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.5.15a3...0.5.15a4)
-
-**Merged pull requests:**
-
-- Update dependency ovos-workshop to v8 [\#74](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/pull/74) ([renovate[bot]](https://github.com/apps/renovate))
 
 ## [0.5.15a3](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.5.15a3) (2025-12-19)
 
