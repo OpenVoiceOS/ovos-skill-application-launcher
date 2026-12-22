@@ -2,7 +2,6 @@
 import unittest
 from unittest.mock import MagicMock, patch
 
-import pytest
 from ovos_bus_client.message import Message
 from ovos_utils.fakebus import FakeBus
 
@@ -36,7 +35,6 @@ class TestLaunchDelegation(unittest.TestCase):
         self.assertTrue(result)
         skill.acknowledge.assert_called_once()
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-application-launcher#177")
     def test_launch_speaks_error_on_phal_timeout(self):
         skill, bus = _make_skill()
         with patch.object(bus, "wait_for_response", return_value=None):
@@ -45,7 +43,6 @@ class TestLaunchDelegation(unittest.TestCase):
         skill.speak_dialog.assert_called_once_with("error_no_phal")
         self.assertTrue(result)
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-application-launcher#177")
     def test_launch_speaks_error_on_phal_error(self):
         skill, bus = _make_skill()
         resp = Message(f"{_PHAL_LAUNCH}.response", {"name": "Firefox", "error": "not found"})
@@ -72,7 +69,6 @@ class TestCloseDelegation(unittest.TestCase):
             result = skill._close_app("Firefox", Message("test"))
         self.assertTrue(result)
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-application-launcher#177")
     def test_close_timeout_speaks_error(self):
         skill, bus = _make_skill()
         with patch.object(bus, "wait_for_response", return_value=None):
@@ -81,7 +77,6 @@ class TestCloseDelegation(unittest.TestCase):
         skill.speak_dialog.assert_called_once_with("error_no_phal")
         self.assertTrue(result)
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-application-launcher#177")
     def test_close_speaks_error_on_phal_error(self):
         skill, bus = _make_skill()
         resp = Message(f"{_PHAL_CLOSE}.response", {"name": "Firefox", "error": "not running"})

@@ -252,7 +252,6 @@ def test_confusable_verb_is_declined(minicroft, utterance):
         f"launch.intent / close.intent")
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-application-launcher#177")
 @pytest.mark.parametrize("answer", [None, Message("response", {"error": "not running"})],
                          ids=["no PHAL plugin", "close failed"])
 def test_a_spoken_error_ends_the_utterance(minicroft, monkeypatch, answer):
