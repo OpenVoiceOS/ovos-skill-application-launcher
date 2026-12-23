@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.14.1a1](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.14.1a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.14.0a3...0.14.1a1)
+
+**Merged pull requests:**
+
+- ci: publish the alpha when a fork pull request is merged [\#183](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/pull/183) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: a spoken launch or close error ends the utterance [\#182](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/pull/182) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.14.0a3](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.14.0a3) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.14.0a2...0.14.0a3)
@@ -348,16 +357,10 @@
 **Merged pull requests:**
 
 - fix: rename bare lang code locale directories [\#81](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/pull/81) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
-- Add fr-fr locale [\#79](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/pull/79) ([goldyfruit](https://github.com/goldyfruit))
 
 ## [0.5.15a5](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.5.15a5) (2026-01-19)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.5.15a4...0.5.15a5)
-
-**Merged pull requests:**
-
-- fa-IR/translate [\#78](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/pull/78) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
-- gl-es/translate [\#77](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/pull/77) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
 
 ## [0.5.15a4](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.5.15a4) (2025-12-20)
 
