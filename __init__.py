@@ -228,14 +228,19 @@ class ApplicationLauncherSkill(FallbackSkill):
         return self._delegate(_PHAL_CLOSE, "error_close", app, message)
 
     def _delegate(self, msg_type: str, error_dialog: str, app: str, message: Message) -> bool:
+        """Send the request to the PHAL plugin and speak or play the result.
+
+        A spoken error is the answer to the utterance, so it returns True too:
+        False lets the next fallback give a second answer.
+        """
         resp = self._ask_phal(msg_type, app, message)
         if resp is None:
             LOG.warning(f"PHAL plugin did not answer {msg_type}")
             self.speak_dialog("error_no_phal")
-            return False
+            return True
         if resp.data.get("success"):
             self.acknowledge()
             return True
         LOG.warning(f"{msg_type} failed for '{app}': {resp.data.get('error', 'unknown error')}")
         self.speak_dialog(error_dialog, {"application": app})
-        return False
+        return True

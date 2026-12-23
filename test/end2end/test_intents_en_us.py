@@ -250,3 +250,17 @@ def test_confusable_verb_is_declined(minicroft, utterance):
         f"{utterance!r} was unexpectedly hijacked by the launcher fallback; "
         f"this verb belongs to another skill's phrasing and must stay out of "
         f"launch.intent / close.intent")
+
+
+@pytest.mark.parametrize("answer", [None, Message("response", {"error": "not running"})],
+                         ids=["no PHAL plugin", "close failed"])
+def test_a_spoken_error_ends_the_utterance(minicroft, monkeypatch, answer):
+    """The user hears the error of the skill and no second answer."""
+    skill = minicroft.plugin_skills[SKILL_ID].instance
+    spoken = []
+    monkeypatch.setattr(skill, "_ask_phal", lambda msg_type, app, message: answer)
+    monkeypatch.setattr(skill, "speak_dialog", lambda key, data=None: spoken.append(key))
+    messages = _capture(minicroft, "close firefox")
+    assert spoken == ["error_no_phal" if answer is None else "error_close"]
+    assert _fallback_consumed(messages)
+    assert not {"complete_intent_failure", "ovos.intent.unmatched"} & {m.msg_type for m in messages}
