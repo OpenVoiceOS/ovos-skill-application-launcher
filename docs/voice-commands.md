@@ -80,7 +80,7 @@ When a language has no locale of its own, the skill uses a close one, such as a 
 
 Every supported language has the question about a new window.
 "no" in the last column means that the language has no `error_launch`, `error_close` and `error_no_phal` dialog files.
-In such a language, the skill speaks the file name, for example `error_launch`, instead of a sentence.
+In such a language, the skill speaks the file name, for example `error_launch`, instead of a sentence ([issue #185](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/issues/185)).
 
 ---
 [Home](index.md) · [Next →](bus-messages.md)
