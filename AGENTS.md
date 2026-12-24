@@ -20,7 +20,7 @@ It sends bus requests to `ovos-PHAL-plugin-app-launcher`, which does the work on
 ```bash
 uv venv
 uv pip install --python .venv/bin/python --prerelease=allow -e '.[test]'
-.venv/bin/python -m pytest test        # .github/workflows/build-tests.yml
+.venv/bin/pytest test                  # .github/workflows/build-tests.yml
 .venv/bin/python -m pytest test/end2end  # .github/workflows/ovoscope.yml
 ruff check .                           # .github/workflows/lint.yml
 python3 docs/check_examples.py         # the pages against the source

@@ -75,7 +75,26 @@ check(f"waits {constants['_PHAL_TIMEOUT']} seconds" in bus, "bus-messages: timeo
 topics = {r[0].strip("`") for r in rows("docs/bus-messages.md", "## Requests to the plugin")}
 check(topics == {v for k, v in constants.items() if k.startswith("_PHAL_") and k != "_PHAL_TIMEOUT"},
       f"bus-messages: request topics {sorted(topics)}")
-print(f"compared: names, priority {priority}, timeout, {len(topics)} request topics")
+init = (ROOT / "__init__.py").read_text(encoding="utf-8")
+# response keys that each method reads through `<response>.data.get(<key>)`
+read_by = {f.name: {c.args[0].value for c in ast.walk(f)
+                    if isinstance(c, ast.Call) and ast.unparse(c.func).endswith(".data.get")}
+           for f in ast.walk(source) if isinstance(f, ast.FunctionDef)}
+for topic, data, reads in rows("docs/bus-messages.md", "## Requests to the plugin"):
+    check(data == "`{name}`" and '{"name": app}' in init, f"bus-messages: request data of {topic}")
+    method = "handle_fallback" if topic.strip("`") == constants["_PHAL_IS_RUNNING"] else "_delegate"
+    check(set(re.findall(r"`([^`]+)`", reads)) == read_by[method],
+          f"bus-messages: {topic} response keys {sorted(read_by[method])}")
+check("up to five times" in bus and "range(5)" in init, "bus-messages: number of prompts")
+for name in set(re.findall(r"`((?:error|already|confirm)_\w+)`", bus)):
+    check(f'"{name}"' in init and (LOCALE / "en-US" / f"{name}.dialog").is_file(),
+          f"bus-messages: dialog {name}")
+stage = "ovos-fallback-pipeline-plugin-high"
+check(f'"{stage}"' in (ROOT / "test/end2end/golden_support.py").read_text(encoding="utf-8")
+      and stage in readme and stage in voice, "README or voice-commands: fallback stage name")
+check(f"priority {priority}." in (ROOT / "AGENTS.md").read_text(encoding="utf-8"), "AGENTS: priority")
+print(f"compared: names, priority {priority}, timeout, {len(topics)} requests with their data, "
+      "prompt count, dialog names, stage name")
 
 # English sentences and answers
 spoken = set()
