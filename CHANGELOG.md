@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.14.1a2](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.14.1a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.14.1a1...0.14.1a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#186](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/pull/186) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.14.1a1](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.14.1a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.14.0a3...0.14.1a1)
@@ -354,10 +362,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.5.15a5...0.5.16a1)
 
-**Merged pull requests:**
-
-- fix: rename bare lang code locale directories [\#81](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/pull/81) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
-
 ## [0.5.15a5](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.5.15a5) (2026-01-19)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.5.15a4...0.5.15a5)
@@ -412,15 +416,15 @@
 
 ## [0.5.12a1](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.5.12a1) (2025-05-14)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.5.11...0.5.12a1)
-
-## [0.5.11](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.5.11) (2025-03-26)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/V0.5.11...0.5.11)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/V0.5.11...0.5.12a1)
 
 ## [V0.5.11](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/V0.5.11) (2025-03-26)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.5.11a2...V0.5.11)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.5.11...V0.5.11)
+
+## [0.5.11](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.5.11) (2025-03-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.5.11a2...0.5.11)
 
 ## [0.5.11a2](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.5.11a2) (2025-03-26)
 
@@ -440,15 +444,15 @@
 
 ## [0.5.10a1](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.5.10a1) (2024-12-02)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.5.9...0.5.10a1)
-
-## [0.5.9](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.5.9) (2024-12-02)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/V0.5.9...0.5.9)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/V0.5.9...0.5.10a1)
 
 ## [V0.5.9](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/V0.5.9) (2024-12-02)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.5.9a1...V0.5.9)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.5.9...V0.5.9)
+
+## [0.5.9](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.5.9) (2024-12-02)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/compare/0.5.9a1...0.5.9)
 
 ## [0.5.9a1](https://github.com/OpenVoiceOS/ovos-skill-application-launcher/tree/0.5.9a1) (2024-12-02)
 
