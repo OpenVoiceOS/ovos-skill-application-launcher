@@ -1,46 +1,70 @@
-# <img src='https://rawgithub.com/FortAwesome/Font-Awesome/master/svgs/solid/spinner.svg' card_color='#22a7f0' width='50' height='50' style='vertical-align:bottom'/> Application Launcher
+# Application Launcher
+<!-- agent-hint
+covers: what the skill does, how to install it, what to say and its settings
+source: __init__.py, locale/, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-An OVOS skill that launches and closes applications on the Linux desktop by voice.
-
-> **NOTE**: This skill works only on Linux desktop environments.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) skill launches and closes desktop applications by voice.
+The skill does no work on the operating system.
+It sends requests over the messagebus to the [ovos-PHAL-plugin-app-launcher](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-app-launcher) plugin.
 
 ## Install
 
 ```bash
-pip install ovos-skill-application-launcher
+uv pip install --prerelease=allow ovos-skill-application-launcher ovos-PHAL-plugin-app-launcher
 ```
 
-This skill only understands "open/launch/close &lt;application&gt;" voice
-commands and speaks the result; it does no OS-level work itself. Launching,
-closing and checking whether an application is running all happen over the
-message bus, handled by the
-[ovos-PHAL-plugin-app-launcher](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-app-launcher)
-PHAL plugin. Without that plugin installed and running, the skill still
-matches your utterances but can't actually do anything -- it tells you the
-launcher service isn't available. See that plugin's README for the settings
-that control which applications it finds and how it launches/closes them
-(desktop-file scanning, aliases, `wmctrl`, etc).
+The command allows prereleases because the plugin and the skill releases that use it are prereleases.
 
-Because the skill only talks to the PHAL plugin over the bus, the plugin
-doesn't have to run on the same device as the skill -- it works across
-HiveMind too.
+- Install the skill in the environment that runs OpenVoiceOS.
+- Install the plugin on the device that has the applications, in the environment of the PHAL service.
+- Connect that PHAL service to the same messagebus as the skill.
+- Restart OpenVoiceOS.
 
-## Examples
+The plugin finds applications through Linux `.desktop` files, so you need a Linux desktop.
+The plugin uses `wmctrl`, when it is installed, to close windows.
 
-* "Open Volume Control"
-* "Launch Firefox"
-* "Close Firefox"
+## What to say
 
-## Category
+| You say | Result | It answers |
+| :--- | :--- | :--- |
+| "open firefox" | Launches the application. | A sound. |
+| "open firefox", when it runs | Asks you, and launches a new instance only after "yes". | "firefox is already running", "Do you want to launch a new application window" |
+| "can you launch firefox for me" | Launches the application. | A sound. |
+| "close firefox" | Closes the application. | A sound. |
+| "terminate gimp", when the plugin cannot close it | Nothing closes. | "Sorry, I couldn't close gimp." |
+| "please open spotify", when no plugin answers | Nothing launches. | "Sorry, no application launcher service is running on this device." |
 
-**Productivity**
+The skill picks one line of a dialog file at random, so the words of an answer can differ.
 
-## Tags
+In other languages: "abre firefox" (pt-PT), "ouvre firefox" (fr-FR), "starte firefox" (de-DE).
+[Voice commands](docs/voice-commands.md) lists the languages and the words that the skill ignores, such as "door".
 
-#desktop
-#desktop-launch
-#desktop-launcher
+## Settings
+
+The skill has no settings of its own.
+These keys change its behaviour.
+
+| Key | Where | Default | Effect |
+| :--- | :--- | :--- | :--- |
+| `skills.fallbacks.fallback_priorities` | `mycroft.conf` | `4` | The fallback priority. The key inside it is `ovos-skill-application-launcher.openvoiceos`. |
+| `intents.pipeline` | `mycroft.conf` | contains `ovos-fallback-pipeline-plugin-high` | The pipeline must contain the fallback stage that covers the priority. |
+| `ask_yesno_plugin` | `settings.json` of the skill | `ovos-yes-no-plugin` | The plugin that reads your "yes" or "no". |
+
+The plugin has its own settings, for example aliases and excluded applications.
+See the [plugin README](https://github.com/OpenVoiceOS/ovos-PHAL-plugin-app-launcher#configuration).
+
+## Documentation
+
+| Page | What you get there |
+| :--- | :--- |
+| [Voice commands](docs/voice-commands.md) | How the skill matches a sentence, the excluded words and the languages. |
+| [Bus messages](docs/bus-messages.md) | The messages between the skill and the plugin, and the failure cases. |
+| [OVOS technical manual: installer](https://openvoiceos.github.io/beta-technical-manual/ovos-installer/) | How to install more packages on a device that the OVOS installer set up. |
 
 ## License
 
-Apache-2.0
+[Apache-2.0](LICENSE)
